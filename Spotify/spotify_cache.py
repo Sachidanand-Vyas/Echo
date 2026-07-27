@@ -1,5 +1,5 @@
 import json
-
+import os
 DEV_MODE = False
 
 
@@ -55,7 +55,7 @@ def get_top_artists(sp, time_range, length):
     cache = {
         "artists": artists_complete
     }
-
+    os.makedirs(os.path.dirname(filename), exist_ok=True)
     with open(filename, "w") as f:
         json.dump(cache, f, indent=4)
 
@@ -148,7 +148,7 @@ def get_top_tracks(sp, time_range, length):
     cache = {
         "tracks": tracks_complete
     }
-
+    os.makedirs(os.path.dirname(filename), exist_ok=True)
     with open(filename, "w") as f:
         json.dump(cache, f, indent=4)
 
@@ -228,7 +228,7 @@ def get_recent_tracks(sp, length):
     cache = {
         "tracks": tracks_complete
     }
-
+    os.makedirs(os.path.dirname(filename), exist_ok=True)
     with open(filename, "w") as f:
         json.dump(cache, f, indent=4)
 
