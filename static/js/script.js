@@ -686,15 +686,58 @@ function updateDuration() {
 // GENERATE CUSTOM TICKET
 // =====================================================
 
-const createPlaylistBtn =
-    document.getElementById("create-playlist-btn");
+// =====================================================
+// CUSTOM PLAYLIST
+// =====================================================
 
-if (createPlaylistBtn) {
+const customBtn = document.getElementById("create-custom-playlist-btn");
 
-    createPlaylistBtn.addEventListener(
-        "click",
-        generateCustomTicket
-    );
+if (customBtn) {
+
+    customBtn.addEventListener("click", generateCustomTicket);
+
+}
+
+// =====================================================
+// TOP TRACKS PLAYLIST
+// =====================================================
+
+const tracksBtn = document.getElementById("create-tracks-playlist-btn");
+
+if (tracksBtn) {
+
+    tracksBtn.addEventListener("click", () => {
+
+        const timeRange =
+            document.querySelector('input[name="time_range"]:checked').value;
+
+        const length =
+            document.querySelector('input[name="length"]:checked').value;
+
+        window.location.href =
+            `/dashboard?metric=tracks&time_range=${timeRange}&length=${length}&create=playlist`;
+
+    });
+
+}
+
+// =====================================================
+// RECENTS PLAYLIST
+// =====================================================
+
+const recentsBtn = document.getElementById("create-recents-playlist-btn");
+
+if (recentsBtn) {
+
+    recentsBtn.addEventListener("click", () => {
+
+        const length =
+            document.querySelector('input[name="length"]:checked').value;
+
+        window.location.href =
+            `/dashboard?metric=recents&length=${length}&create=playlist`;
+
+    });
 
 }
 // =====================================================
@@ -727,8 +770,8 @@ async function generateCustomTicket() {
 
     };
 
-    createPlaylistBtn.disabled = true;
-    createPlaylistBtn.textContent = "Creating Playlist...";
+    customBtn.disabled = true;
+    customBtn.textContent = "Creating Playlist...";
 
     try {
 
@@ -766,10 +809,10 @@ document.getElementById("qr-title").textContent =
     "OPEN PLAYLIST";
 
 // Success state
-createPlaylistBtn.textContent =
+customBtn.textContent =
     "✓ Playlist Created";
 
-createPlaylistBtn.disabled = true;
+customBtn.disabled = true;
 
     }
 
@@ -783,8 +826,9 @@ createPlaylistBtn.disabled = true;
 
     finally {
 
-        createPlaylistBtn.disabled = false;
-        createPlaylistBtn.textContent = "🎵 Create Spotify Playlist";
+       customBtn.disabled = false;
+        customBtn.textContent =
+            "🎵 Create Spotify Playlist";
 
     }
 
