@@ -1,0 +1,210 @@
+<div class="ticket-wrapper">
+    <div class="ticket" id="ticket">
+
+        <div class="paper-texture"></div>
+
+        <div class="ticket-body">
+
+            <div class="ticket-header">
+
+                <h1 class="ticket-title">
+                    ECHO LIVE
+                </h1>
+
+                <p class="ticket-subtitle">
+                    YOUR MUSIC DNA
+                </p>
+
+                <div class="issued">
+                    <span class="issued-label">
+                        Issued To
+                    </span>
+
+                    <h3 class="issued-name">
+                        {{ username }}
+                    </h3>
+                </div>
+
+                <div class="ticket-period">
+                    {{ period_label }}
+                </div>
+
+            </div>
+
+            <hr class="divider">
+
+            <div class="ticket-info">
+
+                <div class="info-row">
+                    <span class="info-label">Ticket No</span>
+                    <span class="info-value">{{ ticket_no }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Date</span>
+                    <span class="info-value">{{ today }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Venue</span>
+                    <span class="info-value">{{ venue }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Zone</span>
+                    <span class="info-value">{{ zone }}</span>
+                </div>
+
+            </div>
+
+            
+
+            
+            <hr class="divider">
+
+            <div class="lineup">
+
+                <h4 class="lineup-title">
+                    ★ YOUR STATS ★
+                </h4>
+
+                <div class="lineup-row">
+                    <span class="artist">
+                        Favorite Decade
+                    </span>
+
+                    <span class="artist-no">
+                        {{ favorite_decade }}s
+                    </span>
+                </div>
+
+                <div class="lineup-row">
+                    <span class="artist">
+                        Explicit Songs
+                    </span>
+
+                    <span class="artist-no">
+                        {{ explicit_percent }}%
+                    </span>
+                </div>
+
+                <div class="lineup-row">
+                    <span class="artist">
+                        Repeat Ratio
+                    </span>
+
+                    <span class="artist-no">
+                        {{ repeat_ratio }}%
+                    </span>
+                </div>
+
+                <div class="lineup-row">
+                    <span class="artist">
+                        Avg Release
+                    </span>
+
+                    <span class="artist-no">
+                        {{ average_release }}
+                    </span>
+                </div>
+
+                <div class="lineup-row">
+                    <span class="artist">
+                        Artists
+                    </span>
+
+                    <span class="artist-no">
+                        {{ total_artists }}
+                    </span>
+                </div>
+
+            </div>
+
+            <hr class="divider">
+
+            <div class="playtime-row">
+
+                <span class="playtime-label">
+                    OLDEST TRACK
+                </span>
+
+                <span class="playtime-value">
+                    {{ oldest_track.name }}
+                    <br>
+                    {{ oldest_track.release_year }}
+                </span>
+
+            </div>
+
+            <hr class="divider">
+
+            <div class="playtime-row">
+
+                <span class="playtime-label">
+                    NEWEST TRACK
+                </span>
+
+                <span class="playtime-value">
+                    {{ newest_track.name }}
+                    <br>
+                    {{ newest_track.release_year }}
+                </span>
+
+            </div>
+
+            <hr class="divider">
+
+<div class="timeline-section">
+
+    <h4 class="lineup-title">
+        ★ MUSIC TIMELINE ★
+    </h4>
+
+    <div class="timeline-years">
+
+        <span>{{ timeline_start }}</span>
+        <span>{{ timeline_end }}</span>
+
+    </div>
+
+    <div class="timeline">
+
+        <div class="timeline-line">
+
+            <div
+    class="timeline-dot"
+    style="left: {{ timeline_position }}%;">
+</div>
+
+        </div>
+
+    </div>
+
+    <div class="timeline-you">
+        YOU
+    </div>
+
+    <div class="timeline-average">
+        Average Release : {{ average_release }}
+    </div>
+
+</div>
+
+<div class="ticket-footer">
+
+    <img
+        src="{{ url_for('static', filename='images/spotify-black.webp') }}"
+        class="spotify-logo"
+        alt="Spotify">
+
+    <p class="footer-text">
+        Issued by Echo
+    </p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>

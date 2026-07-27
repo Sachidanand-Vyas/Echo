@@ -1,0 +1,200 @@
+<h3>Customise Ticket</h3>
+
+<label for="ticket-type"><b>Metric:</b></label>
+
+<select name="metric" id="ticket-type">
+
+    <option value="artists">Top Artists</option>
+    <option value="tracks">Top Tracks</option>
+    <option value="recents">Recently Played</option>
+    <option value="stats" selected>Stats</option>
+    <option value="album">Search Albums</option>
+    <option value="custom">Custom Ticket</option>
+
+</select>
+
+<div class="time">
+
+    <h4>Time Range</h4>
+
+    <input
+        type="radio"
+        id="stats-short"
+        name="time_range"
+        value="short_term"
+        {% if time_range == "short_term" %}checked{% endif %}
+    >
+
+    <label for="stats-short">Last Month</label>
+
+    <input
+        type="radio"
+        id="stats-medium"
+        name="time_range"
+        value="medium_term"
+        {% if time_range == "medium_term" %}checked{% endif %}
+    >
+
+    <label for="stats-medium">Last 6 Months</label>
+
+    <input
+        type="radio"
+        id="stats-long"
+        name="time_range"
+        value="long_term"
+        {% if time_range == "long_term" %}checked{% endif %}
+    >
+
+    <label for="stats-long">Last Year</label>
+
+</div>
+
+<div class="length">
+
+    <h4>Analyse</h4>
+
+    <input
+        type="radio"
+        id="stats10"
+        name="length"
+        value="10"
+        {% if length == 10 %}checked{% endif %}
+    >
+
+    <label for="stats10">Top 10</label>
+
+    <input
+        type="radio"
+        id="stats25"
+        name="length"
+        value="25"
+        {% if length == 25 %}checked{% endif %}
+    >
+
+    <label for="stats25">Top 25</label>
+
+    <input
+        type="radio"
+        id="stats50"
+        name="length"
+        value="50"
+        {% if length == 50 %}checked{% endif %}
+    >
+
+    <label for="stats50">Top 50</label>
+
+</div>
+
+<div class="appearance">
+
+    <h4>Appearance</h4>
+
+    <label class="appearance-option">
+
+        <input
+            type="radio"
+            name="appearance-mode"
+            value="theme"
+            checked
+        >
+
+        Theme
+
+    </label>
+
+    <div class="theme-list">
+
+        <button
+            type="button"
+            class="theme-btn sakura"
+            data-theme="sakura"
+        >
+            🌸 Sakura
+        </button>
+
+        <button
+            type="button"
+            class="theme-btn ocean"
+            data-theme="ocean"
+        >
+            🌊 Ocean
+        </button>
+
+        <button
+            type="button"
+            class="theme-btn midnight"
+            data-theme="midnight"
+        >
+            🌃 Midnight
+        </button>
+
+        <button
+            type="button"
+            class="theme-btn spotify"
+            data-theme="spotify"
+        >
+            🎵 Spotify
+        </button>
+
+    </div>
+
+    <label class="appearance-option">
+
+        <input
+            type="radio"
+            name="appearance-mode"
+            value="gradient"
+        >
+
+        Custom Gradient
+
+    </label>
+
+    <div
+        id="gradient-controls"
+        class="gradient-controls"
+    >
+
+        <div class="color-picker">
+
+            <label for="primary-color">
+                Primary
+            </label>
+
+            <input
+                type="color"
+                id="primary-color"
+                value="#7b2ff7"
+            >
+
+        </div>
+
+        <div class="color-picker">
+
+            <label for="secondary-color">
+                Secondary
+            </label>
+
+            <input
+                type="color"
+                id="secondary-color"
+                value="#f107a3"
+            >
+
+        </div>
+
+    </div>
+
+</div> 
+<br>
+
+<div>
+
+    <button
+        class="download"
+        id="download-btn"
+    >
+        Download / Share
+    </button>
+
+</div>

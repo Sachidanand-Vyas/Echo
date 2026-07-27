@@ -1,0 +1,157 @@
+<div class="ticket-wrapper">
+        <div class="ticket" id="ticket">
+            <div class="paper-texture"></div>
+
+
+            <div class="ticket-body">
+                <div class="ticket-header">
+                    <div class="ticket-header">
+
+                    <h1 class="ticket-title">
+                        ECHO LIVE
+                    </h1>
+
+                    <p class="ticket-subtitle">
+                        YOUR SOUNDTRACK
+                    </p>
+
+                    <div class="issued">
+
+                        <span class="issued-label">
+                            Issued To
+                        </span>
+
+                        <h3 class="issued-name">
+                            {{ username }}
+                        </h3>
+
+                    </div>
+
+                    <div class="ticket-period">
+                        {{period_label}}
+                    </div>
+
+</div>
+
+            <hr class="divider">
+                </div>
+                <div class="ticket-info">
+
+                    <div class="info-row">
+                        <span class="info-label">Ticket No</span>
+                        <span class="info-value">{{ ticket_no }}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Date</span>
+                        <span class="info-value">{{ today }}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Venue</span>
+                        <span class="info-value">{{venue}}</span>
+                    </div>
+
+                    <div class="info-row">
+                        <span class="info-label">Zone</span>
+                        <span class="info-value">{{zone}}</span>
+                    </div>
+
+                </div>
+
+
+                <hr class="divider">
+                <div class="headliner">
+                    <div class="headliner">
+
+                        <h4 class="headliner-title">
+                        ★ HEADLINER ★
+                        </h4>
+
+                <div class="artist-image">
+                    <img src="{{ headliner.image }}" crossorigin="anonymous" alt="{{headliner.name}}">
+                </div>
+
+                <h2 class="artist-name">{{ headliner.name }}</h2>
+
+                <p class="artist-rank">#1 Artist</p>
+
+
+                </div>
+                <hr class="divider">
+
+                <div class="lineup">
+
+    <h4 class="lineup-title">
+        ★ LINEUP ★
+    </h4>
+    <div class="lineup-header">
+        <span>S.NO</span>
+        
+    </div>
+{% for artist in artists %}
+
+<div class="lineup-row">
+
+    <span class="artist-no">
+        {{ "%02d"|format(loop.index) }}
+    </span>
+
+    <span class="artist">
+        {{ artist.name }}
+    </span>
+
+
+</div>
+
+{% endfor %}
+
+   
+
+</div>
+<hr class="divider">
+                <div class="playtime-row">
+                    <span class="playtime-label">
+                    LATEST DROP <br><p>(headliner)</p>
+                    </span>
+                    <span class="playtime-value">
+                    {{ latest_release.name }}
+                    {{ latest_release.release_date }}
+                    </span>
+                </div>
+                
+                <hr class="divider">
+
+<div class="qr-section">
+
+    <h4 class="qr-title">
+        SCAN TO PLAY
+    </h4>
+
+    <div class="qr-box">
+
+        <img
+            src="data:image/png;base64,{{ qr_code }}"
+            alt="Spotify QR Code"
+            class="qr-code"
+            >
+
+    </div>
+
+</div>
+
+<div class="ticket-footer">
+
+    <img src="{{ url_for('static', filename='images/spotify-black.webp') }}"
+         alt="Spotify"
+         class="spotify-logo">
+
+    <p class="footer-text">
+        Issued by Echo
+    </p>
+
+</div>
+
+            </div>
+            
+        </div>

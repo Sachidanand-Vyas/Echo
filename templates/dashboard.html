@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>home-Echo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/dashboard.css') }}">
+          <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favidon.png') }}">
+</head>
+
+<body>
+
+<header class="page-header">
+
+    <div></div>
+
+    <h1>Echo</h1>
+
+    <a href="{{ url_for('logout') }}" class="logout-btn">
+        <i class="bi bi-box-arrow-right"></i>
+        Logout
+    </a>
+
+</header>
+
+<div class="container">
+
+    <main class="preview">
+        <div id="ticket-container">
+
+{% if metric == "artists" %}
+
+    {% include "components/tickets/artists.html" %}
+
+{% elif metric == "tracks" %}
+
+    {% include "components/tickets/tracks.html" %}
+
+{% elif metric == "stats" %}
+
+    {% include "components/tickets/stats.html" %}
+
+{% elif metric == "album" %}
+
+    {% include "components/tickets/album.html" %}
+
+{% elif metric == "custom" %}
+
+    {% include "components/tickets/custom.html" %}
+
+{% elif metric == "recents" %}
+
+    {% include "components/tickets/recents.html" %}
+
+{% endif %}
+
+</div>
+        
+    </main>
+    <aside class="sidebar">
+        <div id="sidebar-container">
+
+{% if metric == "artists" %}
+
+    {% include "components/sidebar/artists.html" %}
+
+{% elif metric == "tracks" %}
+
+    {% include "components/sidebar/tracks.html" %}
+
+{% elif metric == "stats" %}
+
+    {% include "components/sidebar/stats.html" %}
+
+{% elif metric == "album" %}
+
+    {% include "components/sidebar/album.html" %}
+
+{% elif metric == "custom" %}
+
+    {% include "components/sidebar/custom.html" %}
+
+{% elif metric == "recents" %}
+
+    {% include "components/sidebar/recents.html" %}
+
+{% endif %}
+
+</div>
+    </aside>
+
+</div>
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="{{ url_for('static', filename='js/download.js') }}"></script>
+<script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

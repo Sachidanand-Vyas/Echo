@@ -1,0 +1,194 @@
+<div class="ticket-wrapper">
+    <div class="ticket" id="ticket">
+
+        <div class="paper-texture"></div>
+
+        <div class="ticket-body">
+
+            <!-- ================= HEADER ================= -->
+
+            <div class="ticket-header">
+
+                <h1 class="ticket-title">
+                    ECHO LIVE
+                </h1>
+
+                <p class="ticket-subtitle">
+                    ALBUM PASS
+                </p>
+
+                <div class="issued">
+
+                    <span class="issued-label">
+                        Album
+                    </span>
+
+                    <h3 class="issued-name">
+                        {{ album.name }}
+                    </h3>
+
+                </div>
+
+                <div class="ticket-period">
+                    {{ album.release_year }}
+                </div>
+
+            </div>
+
+            <hr class="divider">
+
+            <!-- ================= INFO ================= -->
+
+            <div class="ticket-info">
+
+                <div class="info-row">
+                    <span class="info-label">Ticket No</span>
+                    <span class="info-value">{{ ticket_no }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Date</span>
+                    <span class="info-value">{{ today }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Artist</span>
+                    <span class="info-value">{{ album.artists }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Tracks</span>
+                    <span class="info-value">{{ album.total_tracks }}</span>
+                </div>
+
+            </div>
+
+            <hr class="divider">
+
+            <!-- ================= FEATURED ALBUM ================= -->
+
+            <div class="headliner">
+
+                <h4 class="headliner-title">
+                    ★ FEATURED ALBUM ★
+                </h4>
+
+                <div class="artist-image">
+
+                    <img
+                        src="{{ album.image }}"
+                        crossorigin="anonymous"
+                        alt="{{ album.name }}"
+                    >
+
+                </div>
+
+                <h2 class="artist-name">
+                    {{ album.name }}
+                </h2>
+
+                <p class="artist-rank">
+                    {{ album.artists }}
+                </p>
+
+            </div>
+
+            <hr class="divider">
+
+            <!-- ================= TRACKLIST ================= -->
+
+            <div class="lineup">
+
+                <h4 class="lineup-title">
+                    ★ TRACKLIST ★
+                </h4>
+
+                {% for track in tracks %}
+
+                <div class="lineup-row">
+
+                    <span class="artist-no">
+                        {{ "%02d"|format(loop.index) }}
+                    </span>
+
+                    <span class="artist">
+                        {{ track.name }}
+                    </span>
+
+                    <span class="artist-duration">
+                        {{ track.duration }}
+                    </span>
+
+                </div>
+
+                {% endfor %}
+
+            </div>
+
+            <hr class="divider">
+
+            <!-- ================= CONTRIBUTORS ================= -->
+
+            <div class="contributors">
+
+    <h4 class="lineup-title">
+        ★ FEATURING ★
+    </h4>
+
+    {% if contributors %}
+
+        {% for artist in contributors %}
+
+            <p>{{ artist }}</p>
+
+        {% endfor %}
+
+    {% else %}
+
+        <p>No featured artists</p>
+
+    {% endif %}
+
+</div>
+            <hr class="divider">
+
+            <!-- ================= QR ================= -->
+
+            <div class="qr-section">
+
+                <h4 class="qr-title">
+                    SCAN TO OPEN
+                </h4>
+
+                <div class="qr-box">
+
+                    <img
+                        src="data:image/png;base64,{{ qr_code }}"
+                        alt="Spotify QR Code"
+                        class="qr-code"
+                    >
+
+                </div>
+
+            </div>
+
+            <!-- ================= FOOTER ================= -->
+
+            <div class="ticket-footer">
+
+                <img
+                    src="{{ url_for('static', filename='images/spotify-black.webp') }}"
+                    alt="Spotify"
+                    class="spotify-logo"
+                >
+
+                <p class="footer-text">
+                    Issued by Echo
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+</div>

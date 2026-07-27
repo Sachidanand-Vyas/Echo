@@ -1,0 +1,132 @@
+ <h3>Customise ticket</h3>
+      <label for="ticket-type"><b>Metric:</b></label>
+        <select name="Metric" id="ticket-type" >
+            
+            <option value="artists">Top Artists</option>
+            <option value="tracks">Top Tracks</option>
+            <option value="recents">Recently Played</option>
+            <option value="stats">Stats</option>
+            <option value="album">Search ALbums</option>
+            <option value="custom">Custom Ticket</option>
+
+        </select>
+        <div class="time"> 
+            <h4>Time Period:</h4>
+             <input type="radio" id="Last-month" name="time_range" value="short_term" {% if time_range == "short_term" %}checked{% endif %}> 
+             <label for="Last-month">Last month</label><br> 
+             <input type="radio" id="Last-6-months" name="time_range" value="medium_term" {% if time_range == "medium_term" %}checked{% endif %} > <label for="Last-6-months">Last 6 months</label><br> 
+             <input type="radio" id="Last-year" name="time_range" value="long_term" {% if time_range == "long_term" %}checked{% endif %}> 
+             <label for="Last-year">Last year</label> </div> 
+             <div class="length"> 
+                <h4>Length:</h4> 
+                <input type="radio" id="Top 10" name="length" value="10" {% if length == 10 %}checked{% endif %}> 
+                <label for="Top 10">Top 10</label><br> 
+                <input type="radio" id="Top 50" name="length" value="50" {% if length == 50 %}checked{% endif %}> 
+                <label for="Top 50">Top 50</label> 
+            </div> 
+               <div class="appearance">
+
+    <h4>Appearance</h4>
+
+    <label class="appearance-option">
+
+        <input
+            type="radio"
+            name="appearance-mode"
+            value="theme"
+            checked
+        >
+
+        Theme
+
+    </label>
+
+    <div class="theme-list">
+
+        <button
+            type="button"
+            class="theme-btn sakura"
+            data-theme="sakura"
+        >
+            🌸 Sakura
+        </button>
+
+        <button
+            type="button"
+            class="theme-btn ocean"
+            data-theme="ocean"
+        >
+            🌊 Ocean
+        </button>
+
+        <button
+            type="button"
+            class="theme-btn midnight"
+            data-theme="midnight"
+        >
+            🌃 Midnight
+        </button>
+
+        <button
+            type="button"
+            class="theme-btn spotify"
+            data-theme="spotify"
+        >
+            🎵 Spotify
+        </button>
+
+    </div>
+
+    <label class="appearance-option">
+
+        <input
+            type="radio"
+            name="appearance-mode"
+            value="gradient"
+        >
+
+        Custom Gradient
+
+    </label>
+
+    <div
+        id="gradient-controls"
+        class="gradient-controls"
+    >
+
+        <div class="color-picker">
+
+            <label for="primary-color">
+                Primary
+            </label>
+
+            <input
+                type="color"
+                id="primary-color"
+                value="#7b2ff7"
+            >
+
+        </div>
+
+        <div class="color-picker">
+
+            <label for="secondary-color">
+                Secondary
+            </label>
+
+            <input
+                type="color"
+                id="secondary-color"
+                value="#f107a3"
+            >
+
+        </div>
+
+    </div>
+
+</div> <br> 
+                    
+                    <div>
+                        <button class="download" id="download-btn">Download/Share</button>
+                    
+                    </div>

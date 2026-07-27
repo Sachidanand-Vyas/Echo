@@ -1,0 +1,275 @@
+<div class="ticket-wrapper">
+
+    <div class="ticket" id="ticket">
+
+        <div class="paper-texture"></div>
+
+        <div class="ticket-body">
+
+            <!-- ========================= -->
+            <!-- HEADER -->
+            <!-- ========================= -->
+
+            <div class="ticket-header">
+
+                <h1 class="ticket-title">
+                    {{ ticket_title or "YOUR TITLE" }}
+                </h1>
+
+                <p class="ticket-subtitle">
+                    {{ ticket_subtitle or "YOUR SUBTITLE" }}
+                </p>
+
+                <div class="issued">
+
+                    <span class="issued-label">
+                        Issued To
+                    </span>
+
+                    <h3 class="issued-name">
+                        {{ issued_to or username }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <hr class="divider">
+
+            <!-- ========================= -->
+            <!-- INFO -->
+            <!-- ========================= -->
+
+            <div class="ticket-info">
+
+                <div class="info-row">
+                    <span class="info-label">Ticket No</span>
+                    <span class="info-value">{{ ticket_no }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Date</span>
+                    <span class="info-value">{{ today }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Venue</span>
+                    <span class="info-value">{{ venue or "Unknown Venue" }}</span>
+                </div>
+
+                <div class="info-row">
+                    <span class="info-label">Zone</span>
+                    <span class="info-value">{{ zone or "General" }}</span>
+                </div>
+
+            </div>
+
+            <hr class="divider">
+
+            <!-- ========================= -->
+<!-- PLAYLIST COVER -->
+<!-- ========================= -->
+
+<div class="headliner">
+
+    <h4 class="headliner-title">
+
+        ★ PLAYLIST ★
+
+    </h4>
+
+    <div class="artist-image">
+
+        <img
+            id="ticket-cover"
+            src="{{ songs[0].image if songs else url_for('static', filename='images/music-placeholder.png') }}"
+            crossorigin="anonymous"
+            alt="Playlist Cover"
+        >
+
+    </div>
+
+    <h2
+        class="artist-name"
+        id="playlist-name"
+    >
+
+        {{ ticket_title or "My Playlist" }}
+
+    </h2>
+
+    <p
+        class="artist-rank"
+        id="playlist-song-count"
+    >
+
+        {{ songs|length if songs else 0 }} Songs
+
+    </p>
+
+</div>
+            <!-- ========================= -->
+<!-- TRACKLIST -->
+<!-- ========================= -->
+
+<div class="lineup">
+
+    <h4 class="lineup-title">
+
+        ★ TRACKLIST ★
+
+    </h4>
+
+    <div class="lineup-header">
+
+        <span>S.NO</span>
+
+    </div>
+
+    <div id="ticket-tracklist">
+
+        {% if songs %}
+
+            {% for song in songs %}
+
+            <div class="lineup-row">
+
+                <span class="artist-no">
+
+                    {{ "%02d"|format(loop.index) }}
+
+                </span>
+
+                <span class="artist">
+
+                    {{ song.name }}
+
+                    <br>
+
+                    <small>{{ song.artists }}</small>
+
+                </span>
+
+            </div>
+
+            {% endfor %}
+
+        {% else %}
+
+            <div class="lineup-row">
+
+                <span class="artist-no">
+
+                    --
+
+                </span>
+
+                <span class="artist">
+
+                    Your songs will appear here
+
+                </span>
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</div>
+<hr class="divider">
+
+            <div class="playtime-row">
+
+    <span class="playtime-label">
+
+        TOTAL SONGS
+
+    </span>
+
+    <span
+        class="playtime-value"
+        id="ticket-total-songs"
+    >
+
+        {{ songs|length if songs else 0 }}
+
+    </span>
+
+</div>
+
+
+<div class="playtime-row">
+
+    <span class="playtime-label">
+
+        TOTAL DURATION
+
+    </span>
+
+    <span
+        class="playtime-value"
+        id="ticket-total-duration"
+    >
+
+        {{ total_duration or "0:00" }}
+
+    </span>
+
+</div>
+<hr class="divider">
+<!-- ========================= -->
+<!-- QR -->
+<!-- ========================= -->
+
+<div
+    class="qr-section"
+    id="qr-section"
+    {% if not qr_code %}style="display:none"{% endif %}
+>
+
+    <h4 class="qr-title" id="qr-title">
+        
+
+        SCAN TO PLAY
+
+    </h4>
+
+    <div class="qr-box">
+
+        <img
+            id="ticket-qr"
+            src="{% if qr_code %}data:image/png;base64,{{ qr_code }}{% endif %}"
+            alt="Spotify QR Code"
+            class="qr-code"
+        >
+
+    </div>
+
+</div>
+
+            <!-- ========================= -->
+            <!-- FOOTER -->
+            <!-- ========================= -->
+
+            <div class="ticket-footer">
+
+                <img
+                    src="{{ url_for('static', filename='images/spotify-black.webp') }}"
+                    alt="Spotify"
+                    class="spotify-logo"
+                >
+
+                <p class="footer-text">
+
+                    Issued by Echo
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

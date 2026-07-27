@@ -1,0 +1,236 @@
+<h3>Customise Ticket</h3>
+
+<label for="ticket-type"><b>Metric:</b></label>
+
+<select name="metric" id="ticket-type">
+
+    <option value="artists">Top Artists</option>
+    <option value="tracks">Top Tracks</option>
+    <option value="recents">Recently Played</option>
+    <option value="stats">Stats</option>
+    <option value="album">Search Albums</option>
+    <option value="custom" selected>Custom Ticket</option>
+
+</select>
+
+<div class="ticket-title-input">
+
+    <h4>Ticket Title</h4>
+
+    <input
+        type="text"
+        id="ticket-title"
+        placeholder="Summer Nights"
+    >
+
+</div>
+
+<div class="ticket-subtitle-input">
+
+    <h4>Subtitle</h4>
+
+    <input
+        type="text"
+        id="ticket-subtitle"
+        placeholder="World Tour 2026"
+    >
+
+</div>
+
+<div class="issued-to">
+
+    <h4>Issued To</h4>
+
+    <input
+        type="text"
+        id="issued-to"
+        placeholder="Sachidanand"
+    >
+
+</div>
+
+<div class="song-search">
+
+    <h4>Search Songs</h4>
+
+    <input
+        type="text"
+        id="track-search"
+        placeholder="Search any song..."
+        autocomplete="off"
+    >
+
+    <div id="track-results"></div>
+
+</div>
+
+<div class="selected-songs">
+
+    <h4>Selected Songs</h4>
+
+    <div id="selected-tracks">
+
+        <p class="empty-playlist">
+            No songs selected.
+        </p>
+
+    </div>
+
+</div>
+
+<div class="venue">
+
+    <h4>Venue</h4>
+
+    <input
+        type="text"
+        id="venue"
+        placeholder="Mumbai Arena"
+    >
+
+</div>
+
+<div class="zone">
+
+    <h4>Zone</h4>
+
+    <input
+        type="text"
+        id="zone"
+        placeholder="VIP"
+    >
+
+</div>
+
+<div class="playlist-toggle">
+
+    <div class="playlist-actions">
+
+    <button
+        type="button"
+        id="create-playlist-btn"
+        class="spotify-btn"
+    >
+
+        🎵 Create Playlist
+
+    </button>
+
+</div>
+
+</div>
+
+<div class="appearance">
+
+    <h4>Appearance</h4>
+
+    <label class="appearance-option">
+
+        <input
+            type="radio"
+            name="appearance-mode"
+            value="theme"
+            checked
+        >
+
+        Theme
+
+    </label>
+
+    <div class="theme-list">
+
+        <button
+            type="button"
+            class="theme-btn sakura"
+            data-theme="sakura"
+        >
+            🌸 Sakura
+        </button>
+
+        <button
+            type="button"
+            class="theme-btn ocean"
+            data-theme="ocean"
+        >
+            🌊 Ocean
+        </button>
+
+        <button
+            type="button"
+            class="theme-btn midnight"
+            data-theme="midnight"
+        >
+            🌃 Midnight
+        </button>
+
+        <button
+            type="button"
+            class="theme-btn spotify"
+            data-theme="spotify"
+        >
+            🎵 Spotify
+        </button>
+
+    </div>
+
+    <label class="appearance-option">
+
+        <input
+            type="radio"
+            name="appearance-mode"
+            value="gradient"
+        >
+
+        Custom Gradient
+
+    </label>
+
+    <div
+        id="gradient-controls"
+        class="gradient-controls"
+    >
+
+        <div class="color-picker">
+
+            <label for="primary-color">
+                Primary
+            </label>
+
+            <input
+                type="color"
+                id="primary-color"
+                value="#7b2ff7"
+            >
+
+        </div>
+
+        <div class="color-picker">
+
+            <label for="secondary-color">
+                Secondary
+            </label>
+
+            <input
+                type="color"
+                id="secondary-color"
+                value="#f107a3"
+            >
+
+        </div>
+
+    </div>
+
+</div> 
+
+<br>
+
+<div>
+
+    <button
+        class="download"
+        id="download-btn"
+    >
+        Download / Share
+    </button>
+
+</div>

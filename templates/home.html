@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Echo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+          <link rel="icon" type="image/png" href="{{ url_for('static', filename='images/favidon.png') }}">
+</head>
+
+<body>
+
+    <div class="hero">
+
+        <div class="hero-content">
+
+            <h1 class="logo">Echo</h1>
+            <div class="badge">
+            Discover Your Listening Story.
+            </div>
+            <h2>
+                Your music tells a story.
+            </h2>
+
+            <p>
+                Discover top artists, and personalized insights from your Spotify history.
+            </p>
+
+            <a href="/login" class="spotify-btn">
+                Login with Spotify
+            </a>
+
+        </div>
+
+    </div>
+
+    <section class="features">
+
+        <div class="card">
+            <h3>🎵 Top Artists</h3>
+            <p>See who dominates your playlists.</p>
+        </div>
+
+        <div class="card">
+            <h3>📊 Insights</h3>
+            <p>Explore Your Sound.</p>
+        </div>
+
+        <div class="card">
+            <h3>📸 Share Your Sound</h3>
+            <p>Download and share beautifully designed music tickets.</p>
+        </div>
+
+    </section>
+
+</body>
+</html>
