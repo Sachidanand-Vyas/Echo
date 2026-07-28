@@ -117,4 +117,5 @@ Echo/
 - Friend Comparisons
 - Playlist Recommendations
 - Displaying Spotify Code
+- Adding Apple Music Login
 
