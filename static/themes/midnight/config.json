@@ -1,0 +1,39 @@
+{
+    "name": "Midnight",
+    "author": "Echo",
+
+    "font": {
+    "hero": "Bebas Neue",
+    "heading": "Space Grotesk",
+    "subtitle": "Space Grotesk",
+    "body": "Inter",
+    "label": "IBM Plex Mono",
+    "pill": "Space Grotesk"
+},
+
+    "colors": {
+        "primary": "#2A1B3D",
+        "secondary": "#3B2C5A",
+        "accent": "#8B5CF6",
+        "text": "#F5F5F5",
+        "subtext": "#C8C8D0",
+        "border": "#6D4CC7",
+        "divider": "#8B5CF6",
+        "qrBorder": "#8B5CF6"
+    },
+
+    "assets": {
+        "texture": "texture.png",
+        "border": "border.svg",
+        "decoration": "stars.svg",
+        "secondaryDecoration": "skyline.svg",
+        "qrFrame": "qr-frame.svg",
+        "preview": "preview.png"
+    },
+
+    "effects": {
+        "paperOpacity": 0.10,
+        "borderRadius": 20,
+        "shadow": true
+    }
+}

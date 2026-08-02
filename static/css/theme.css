@@ -1,0 +1,289 @@
+/* ==========================================
+                THEME ENGINE
+========================================== */
+
+:root{
+
+    /* -------------------------
+        Colors
+    ------------------------- */
+
+    --ticket-primary:#ffffff;
+    --ticket-secondary:#f7f7f7;
+
+    --ticket-text:#111111;
+    --ticket-subtext:#555555;
+
+    --ticket-border:#dddddd;
+    --ticket-divider:#999999;
+
+    --ticket-accent:#000000;
+
+    --ticket-shadow:rgba(0,0,0,.18);
+
+    --qr-border:#111111;
+
+
+
+ /* -------------------------
+    Fonts
+------------------------- */
+
+--font-hero:"Gothic_A1",sans-serif;
+
+--font-heading:"Inter",sans-serif;
+
+--font-subtitle:"Inter",sans-serif;
+
+--font-body:"Inter",sans-serif;
+
+--font-label:"IBM Plex Mono",monospace;
+
+--font-pill:"Inter",sans-serif;
+
+
+    /* -------------------------
+        Assets
+    ------------------------- */
+
+    /* --ticket-texture:none; */
+
+    --ticket-border-image:none;
+
+    --ticket-decoration:none;
+
+    --ticket-decoration-secondary:none;
+
+    --ticket-qr-frame:none;
+
+
+    /* -------------------------
+        Effects
+    ------------------------- */
+
+    --paper-opacity:.08;
+
+    --ticket-radius:20px;
+
+}
+
+
+/* ==========================================
+            Ticket Base
+========================================== */
+
+.ticket{
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--ticket-primary),
+            var(--ticket-secondary)
+        );
+
+    color:var(--ticket-text);
+
+    border-radius:var(--ticket-radius);
+
+    box-shadow:0 0 25px var(--ticket-shadow);
+
+}
+
+
+/* ==========================================
+            Texture
+========================================== */
+
+/* .paper-texture{
+
+    background-image:var(--ticket-texture);
+
+    background-repeat:no-repeat;
+
+    background-size:cover;
+
+    background-position:center;
+
+    opacity:var(--paper-opacity);
+
+} */
+
+
+/* ==========================================
+            Typography
+========================================== */
+
+/* Hero */
+
+.ticket-title,
+.artist-name{
+
+    font-family:var(--font-hero);
+
+    color:var(--ticket-text);
+
+}
+
+
+/* Headings */
+
+.issued-name,
+.headliner-title,
+.lineup-title,
+.qr-title{
+
+    font-family:var(--font-heading);
+
+}
+
+
+/* Subtitle */
+
+.ticket-subtitle{
+
+    font-family:var(--font-subtitle);
+
+    color:var(--ticket-subtext);
+
+}
+
+
+/* Labels */
+
+.issued-label,
+.info-label,
+.playtime-label,
+.footer-text{
+
+    font-family:var(--font-label);
+
+    color:var(--ticket-subtext);
+
+}
+
+
+/* Body */
+
+.artist,
+.artist-no,
+.info-value,
+.playtime-value,
+.website-link,
+.artist-rank{
+
+    font-family:var(--font-body);
+
+}
+
+
+/* Pills */
+
+.ticket-period{
+
+    font-family:var(--font-pill);
+
+}
+
+/* ==========================================
+            Borders
+========================================== */
+
+.ticket-period{
+
+    border:2px solid var(--ticket-border);
+
+}
+
+.artist-image{
+
+    border:3px solid var(--ticket-border);
+
+}
+
+.qr-box{
+
+    border:2px solid var(--qr-border);
+
+}
+
+.divider{
+
+    border-top:2px dashed var(--ticket-divider);
+
+}
+
+
+/* ==========================================
+            Text Colors
+========================================== */
+
+.artist-name,
+.artist,
+.artist-no,
+.info-value,
+.playtime-value,
+.website-link{
+
+    color:var(--ticket-text);
+
+}
+
+.ticket-subtitle,
+.artist-rank,
+.info-label,
+.issued-label{
+
+    color:var(--ticket-subtext);
+
+}
+
+
+/* ==========================================
+            Decorative Assets
+========================================== */
+
+.ticket::before{
+
+    background-image:var(--ticket-border-image);
+
+    background-repeat:no-repeat;
+
+    background-size:cover;
+
+}
+
+.ticket::after{
+
+    background-image:var(--ticket-decoration);
+
+    background-repeat:no-repeat;
+
+    background-size:contain;
+
+}
+
+.qr-section{
+
+    position:relative;
+
+}
+
+.qr-section::after{
+
+    content:"";
+
+    position:absolute;
+
+    inset:-12px;
+
+    background-image:var(--ticket-qr-frame);
+
+    background-repeat:no-repeat;
+
+    background-size:contain;
+
+    background-position:center;
+
+    pointer-events:none;
+
+}

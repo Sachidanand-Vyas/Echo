@@ -1,0 +1,39 @@
+{
+    "name": "Spotify",
+    "author": "Echo",
+
+  "font": {
+    "hero": "DM Sans",
+    "heading": "DM Sans",
+    "subtitle": "DM Sans",
+    "body": "Inter",
+    "label": "IBM Plex Mono",
+    "pill": "DM Sans"
+},
+
+    "colors": {
+        "primary": "#1DB954",
+        "secondary": "#A8F2C2",
+        "accent": "#0D1117",
+        "text": "#121212",
+        "subtext": "#3A3A3A",
+        "border": "#17A74A",
+        "divider": "#15883C",
+        "qrBorder": "#1DB954"
+    },
+
+    "assets": {
+        "texture": "texture.png",
+        "border": "border.svg",
+        "decoration": "equaliser.svg",
+        "secondaryDecoration": "vinyl.svg",
+        "qrFrame": "qr-frame.svg",
+        "preview": "preview.png"
+    },
+
+    "effects": {
+        "paperOpacity": 0.05,
+        "borderRadius": 20,
+        "shadow": true
+    }
+}

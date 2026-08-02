@@ -1,0 +1,39 @@
+{
+    "name": "Ocean",
+    "author": "Echo",
+
+  "font": {
+    "hero": "Montserrat",
+    "heading": "Montserrat",
+    "subtitle": "Montserrat",
+    "body": "Inter",
+    "label": "IBM Plex Mono",
+    "pill": "Montserrat"
+},
+
+    "colors": {
+        "primary": "#CBEFFF",
+        "secondary": "#EAF9FF",
+        "accent": "#2EA6FF",
+        "text": "#16324F",
+        "subtext": "#4B6882",
+        "border": "#80CFFF",
+        "divider": "#56B8F4",
+        "qrBorder": "#2EA6FF"
+    },
+
+    "assets": {
+        "texture": "texture.png",
+        "border": "border.svg",
+        "decoration": "waves.svg",
+        "secondaryDecoration": "shells.svg",
+        "qrFrame": "qr-frame.svg",
+        "preview": "preview.png"
+    },
+
+    "effects": {
+        "paperOpacity": 0.07,
+        "borderRadius": 20,
+        "shadow": true
+    }
+}

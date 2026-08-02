@@ -1,3 +1,12 @@
+/* ==========================================
+                ECHO THEME ENGINE
+========================================== */
+
+
+/* ==========================================
+                DOM ELEMENTS
+========================================== */
+
 const ticket = document.getElementById("ticket");
 
 const themeButtons = document.querySelectorAll(".theme-btn");
@@ -6,75 +15,211 @@ const appearanceModes = document.querySelectorAll(
     'input[name="appearance-mode"]'
 );
 
-const gradientControls = document.getElementById("gradient-controls");
+const gradientControls =
+    document.getElementById("gradient-controls");
 
-const primaryColor = document.getElementById("primary-color");
-const secondaryColor = document.getElementById("secondary-color");
+const primaryColor =
+    document.getElementById("primary-color");
+
+const secondaryColor =
+    document.getElementById("secondary-color");
 
 
-/* ------------------------------
-   Reset Appearance
---------------------------------*/
+/* ==========================================
+                THEME CACHE
+========================================== */
 
-function resetAppearance() {
+const themeCache = {};
 
-    ticket.classList.remove(
-        "ticket-sakura",
-        "ticket-ocean",
-        "ticket-midnight",
-        "ticket-spotify"
-    );
+/* ==========================================
+                LOAD THEME
+========================================== */
 
-    ticket.style.background = "";
+async function loadTheme(themeName) {
 
-    themeButtons.forEach(btn =>
-        btn.classList.remove("active")
-    );
+    // Return cached theme if already loaded
+    if (themeCache[themeName]) {
+
+        applyTheme(themeCache[themeName], themeName);
+        return;
+
+    }
+
+    try {
+
+        const response = await fetch(
+            `/static/themes/${themeName}/config.json`
+        );
+
+        if (!response.ok) {
+
+            throw new Error(
+                `Failed to load theme: ${themeName}`
+            );
+
+        }
+
+        const config = await response.json();
+
+        // Store in cache
+        themeCache[themeName] = config;
+
+        applyTheme(config, themeName);
+
+    }
+
+    catch (error) {
+
+        console.error(error);
+
+    }
 
 }
 
+/* ==========================================
+                APPLY THEME
+========================================== */
 
-/* ------------------------------
-   Apply Theme
---------------------------------*/
+function applyTheme(config, themeName) {
 
-function applyTheme(theme) {
+    /* -------------------------
+        Active Button
+    ------------------------- */
 
-    resetAppearance();
-
-    ticket.classList.add(`ticket-${theme}`);
+    themeButtons.forEach(button =>
+        button.classList.remove("active")
+    );
 
     document
-        .querySelector(`[data-theme="${theme}"]`)
+        .querySelector(`[data-theme="${themeName}"]`)
         ?.classList.add("active");
 
+
+    /* -------------------------
+        Colors
+    ------------------------- */
+
+    const root = document.documentElement;
+
+    root.style.setProperty(
+        "--ticket-primary",
+        config.colors.primary
+    );
+
+    root.style.setProperty(
+        "--ticket-secondary",
+        config.colors.secondary
+    );
+
+    root.style.setProperty(
+        "--ticket-text",
+        config.colors.text
+    );
+
+    root.style.setProperty(
+        "--ticket-subtext",
+        config.colors.subtext
+    );
+
+    root.style.setProperty(
+        "--ticket-border",
+        config.colors.border
+    );
+
+    root.style.setProperty(
+        "--ticket-divider",
+        config.colors.divider
+    );
+
+    root.style.setProperty(
+        "--ticket-accent",
+        config.colors.accent
+    );
+
+    root.style.setProperty(
+        "--qr-border",
+        config.colors.qrBorder
+    );
+
+
+    /* -------------------------
+        Fonts
+    ------------------------- */
+
+root.style.setProperty(
+    "--font-hero",
+    `"${config.font.hero}", sans-serif`
+);
+
+root.style.setProperty(
+    "--font-heading",
+    `"${config.font.heading}", sans-serif`
+);
+
+root.style.setProperty(
+    "--font-subtitle",
+    `"${config.font.subtitle}", sans-serif`
+);
+
+root.style.setProperty(
+    "--font-body",
+    `"${config.font.body}", sans-serif`
+);
+
+root.style.setProperty(
+    "--font-label",
+    `"${config.font.label}", monospace`
+);
+
+root.style.setProperty(
+    "--font-pill",
+    `"${config.font.pill}", sans-serif`
+);
+
+root.style.setProperty(
+    "--ticket-qr-frame",
+    `url("/static/themes/${themeName}/${config.assets.qrFrame}")`
+);
+
+root.style.setProperty(
+    "--ticket-border-image",
+    `url("/static/themes/${themeName}/${config.assets.border}")`
+);
+
+    /* -------------------------
+        Effects
+    ------------------------- */
+
+    root.style.setProperty(
+        "--ticket-radius",
+        `${config.effects.borderRadius}px`
+    );
+
+    const spotifyLogo = document.querySelector(".spotify-logo");
+
+if (spotifyLogo) {
+
+    if (themeName === "midnight") {
+
+        spotifyLogo.src = "/static/images/spotify-white.png";
+
+    } else {
+
+        spotifyLogo.src = "/static/images/spotify-black.webp";
+
+    }
+
 }
 
-
-/* ------------------------------
-   Apply Gradient
---------------------------------*/
-
-function applyGradient() {
-
-    resetAppearance();
-
-    ticket.style.background = `linear-gradient(
-        135deg,
-        ${primaryColor.value},
-        ${secondaryColor.value}
-    )`;
-
 }
 
-
-/* ------------------------------
-   Theme Buttons
---------------------------------*/
+/* ==========================================
+            THEME BUTTON EVENTS
+========================================== */
 
 themeButtons.forEach(button => {
 
-    button.addEventListener("click", () => {
+    button.addEventListener("click", async () => {
 
         document.querySelector(
             'input[value="theme"]'
@@ -82,20 +227,21 @@ themeButtons.forEach(button => {
 
         gradientControls.style.display = "none";
 
-        applyTheme(button.dataset.theme);
+        const themeName = button.dataset.theme;
+
+        await loadTheme(themeName);
 
     });
 
 });
 
-
-/* ------------------------------
-   Appearance Mode
---------------------------------*/
+/* ==========================================
+            APPEARANCE MODE
+========================================== */
 
 appearanceModes.forEach(mode => {
 
-    mode.addEventListener("change", () => {
+    mode.addEventListener("change", async () => {
 
         if (mode.value === "theme") {
 
@@ -106,12 +252,13 @@ appearanceModes.forEach(mode => {
 
             if (active) {
 
-                applyTheme(active.dataset.theme);
+                await loadTheme(active.dataset.theme);
 
             }
+
             else{
 
-                applyTheme("sakura");
+                await loadTheme("sakura");
 
             }
 
@@ -119,20 +266,92 @@ appearanceModes.forEach(mode => {
 
         else{
 
-            gradientControls.style.display = "block";
+    gradientControls.style.display = "block";
 
-            applyGradient();
+    resetToDefaultTheme();
 
-        }
+    applyGradient();
+
+}
 
     });
 
 });
 
+function resetToDefaultTheme() {
 
-/* ------------------------------
-   Live Gradient
---------------------------------*/
+    const root = document.documentElement;
+
+    /* ---------- Fonts ---------- */
+
+    root.style.setProperty("--font-hero", `"Gothic_A1", sans-serif`);
+    root.style.setProperty("--font-heading", `"Inter", sans-serif`);
+    root.style.setProperty("--font-subtitle", `"Inter", sans-serif`);
+    root.style.setProperty("--font-body", `"Inter", sans-serif`);
+    root.style.setProperty("--font-label", `"IBM Plex Mono", monospace`);
+    root.style.setProperty("--font-pill", `"Inter", sans-serif`);
+
+    /* ---------- Default Colors ---------- */
+
+    root.style.setProperty("--ticket-text", "#111111");
+    root.style.setProperty("--ticket-subtext", "#000000");
+
+    root.style.setProperty("--ticket-border", "#000000");
+    root.style.setProperty("--ticket-divider", "#000000");
+
+    root.style.setProperty("--ticket-accent", "#000000");
+
+    root.style.setProperty("--qr-border", "#000000");
+
+    /* ---------- Effects ---------- */
+
+    root.style.setProperty("--ticket-radius", "20px");
+    // Default Logo
+    const spotifyLogo = document.querySelector(".spotify-logo");
+
+    if (spotifyLogo) {
+        spotifyLogo.src = "/static/images/spotify-black.webp";
+    }
+    /* ---------- Future Assets ---------- */
+
+    root.style.setProperty("--ticket-border-image", "none");
+    root.style.setProperty("--ticket-decoration", "none");
+    root.style.setProperty("--ticket-decoration-secondary", "none");
+    root.style.setProperty("--ticket-qr-frame", "none");
+
+    themeButtons.forEach(button =>
+        button.classList.remove("active")
+    );
+
+}
+/* ==========================================
+            APPLY GRADIENT
+========================================== */
+
+function applyGradient() {
+
+    if (
+        !document.querySelector(
+            'input[value="gradient"]'
+        ).checked
+    ) return;
+
+    const root = document.documentElement;
+
+    root.style.setProperty(
+        "--ticket-primary",
+        primaryColor.value
+    );
+
+    root.style.setProperty(
+        "--ticket-secondary",
+        secondaryColor.value
+    );
+
+}
+/* ==========================================
+            LIVE GRADIENT
+========================================== */
 
 primaryColor.addEventListener(
     "input",
@@ -143,10 +362,5 @@ secondaryColor.addEventListener(
     "input",
     applyGradient
 );
-
-
-/* ------------------------------
-   Default Theme
---------------------------------*/
-
-applyTheme("sakura");
+// default 
+loadTheme("sakura");

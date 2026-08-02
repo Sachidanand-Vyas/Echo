@@ -1,0 +1,39 @@
+{
+    "name": "Sakura",
+    "author": "Echo",
+
+    "font": {
+    "hero": "Patrick Hand",
+    "heading": "Patrick Hand",
+    "subtitle": "Montserrat",
+    "body": "Inter",
+    "label": "IBM Plex Mono",
+    "pill": "Montserrat"
+},
+
+    "colors": {
+        "primary": "#F8D7E6",
+        "secondary": "#FFEFF6",
+        "accent": "#F26A9A",
+        "text": "#2D2D2D",
+        "subtext": "#5A5A5A",
+        "border": "#E8B4C8",
+        "divider": "#D88AA8",
+        "qrBorder": "#F26A9A"
+    },
+
+    "assets": {
+        "texture": "texture.png",
+        "border": "border.svg",
+        "decoration": "petals.svg",
+        "secondaryDecoration": "corner.svg",
+        "qrFrame": "qr-frame.svg",
+        "preview": "preview.png"
+    },
+
+    "effects": {
+        "paperOpacity": 0.08,
+        "borderRadius": 20,
+        "shadow": true
+    }
+}
