@@ -6,6 +6,7 @@ from Spotify.auth import sp_oauth
 from Spotify.spotify_cache import get_top_artists,search_albums,search_tracks
 from Spotify.ticket_service import build_ticket,build_custom_ticket,create_playlist
 from spotipy.oauth2 import SpotifyOAuth
+import traceback
 import time
 
 load_dotenv()
@@ -69,6 +70,26 @@ def dashboard():
             request
         )
 
+        # ------------------------------------------
+        # NOT ENOUGH SPOTIFY DATA
+        # ------------------------------------------
+
+        if ticket.get("error") == "insufficient_data":
+
+            app.logger.warning(
+                f"Spotify data unavailable: "
+                f"{ticket['metric']} | {ticket['reason']}"
+            )
+
+            return render_template(
+                "error.html",
+                message=ticket["reason"]
+            ), 404
+
+        # ------------------------------------------
+        # REDIRECT AFTER PLAYLIST CREATION
+        # ------------------------------------------
+
         if ticket.get("redirect_after_create"):
 
             params = {
@@ -82,6 +103,7 @@ def dashboard():
                 params["time_range"] = ticket["time_range"]
 
                 if ticket.get("playlist_id"):
+
                     params["playlist"] = ticket["playlist_id"]
 
             return redirect(
@@ -91,19 +113,23 @@ def dashboard():
                 )
             )
 
+        # ------------------------------------------
+        # NORMAL DASHBOARD
+        # ------------------------------------------
+
         return render_template(
             "dashboard.html",
             **ticket
         )
 
-    except Exception as e:
+    except Exception:
 
-        app.logger.exception(e)
+        app.logger.exception("Dashboard crashed")
 
-        return render_template(
-            "error.html",
-            message="We couldn't find enough Spotify listening history for your account. Try listening to a few songs and come back later."
-        ), 500
+        return (
+            f"<pre>{traceback.format_exc()}</pre>",
+            500
+        )
 # ------------------ Ticket Components ------------------
 
 @app.route("/metric/artists")

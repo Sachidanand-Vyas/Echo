@@ -85,7 +85,11 @@ def build_artist_ticket(sp, request):
         length
     )
     if not artists:
-        raise Exception(f"No artists returned. User = {user}")
+        return {
+        "error": "insufficient_data",
+        "metric": "artists",
+        "reason": "No top artists returned."
+    }
 
     headliner = artists[0]
     
@@ -185,6 +189,12 @@ def build_tracks_ticket(sp, request):
         time_range,
         length
     )
+    if not tracks:
+        return {
+            "error": "insufficient_data",
+            "metric": "tracks",
+            "reason": "No top tracks returned."
+        }
 
     headliner_track = None
     qr_code = None
@@ -324,6 +334,13 @@ def build_recent_ticket(sp, request):
         sp,
         length
     )
+
+    if not tracks:
+        return {
+            "error": "insufficient_data",
+            "metric": "recents",
+            "reason": "No recent tracks returned."
+        }
 
     headliner_track = None
     qr_code = None
@@ -485,6 +502,13 @@ def build_stats_ticket(sp, request):
         time_range,
         length
     )
+    if not tracks or not artists:
+
+        return {
+            "error": "insufficient_data",
+            "metric": "stats",
+            "reason": "Not enough data for statistics."
+        }
 
    
     # ------------------------------------------
