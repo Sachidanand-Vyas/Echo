@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About | Echo</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/about.css') }}"
+    >
+</head>
+<body>
+
+<header>
+
+    <h1>Echo</h1>
+
+    <nav>
+
+        <a href="{{ url_for('dashboard') }}">Home</a>
+        <a href="{{ url_for('contact') }}">Contact</a>
+        
+
+    </nav>
+
+</header>
+
+<main class="about-container">
+
+    <section class="about-hero">
+
+        <h2>About Echo</h2>
+
+    </section>
+
+    <section class="about-story">
+
+        <p>
+            Echo started with a simple question.
+        </p>
+
+        <h3>
+            Why should we have to wait an entire year to look back at our music?
+        </h3>
+
+        <p>
+            Spotify Wrapped has always been one of my favorite experiences.
+            It turns months of listening into something fun, personal, and
+            shareable. But after the excitement fades, you have to wait another
+            year to experience it again.
+        </p>
+
+        <p>
+            I wanted something different.
+        </p>
+
+        <p>
+            Echo was built to let you explore your listening history whenever
+            you want instead of waiting for an annual recap.
+        </p>
+
+        <p>
+            While working on the project, I also found inspiration from
+            <a href="https://www.instagram.com/albumreceipts?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==">@albumreceipts</a>, an Instagram page that presents
+            music in a clean, receipt-like format. That inspired me to
+            experiment with a different visual style. Instead of receipts,
+            I imagined music memories as tickets—something collectible,
+            personal, and worth sharing.
+        </p>
+
+        <p>
+            Today, Echo combines Spotify's listening data with a custom ticket
+            design to create an interactive way of revisiting your music.
+        </p>
+
+        <p>
+            Echo is also the project where I learned OAuth authentication,
+            worked with the Spotify Web API, deployed a full-stack web
+            application, and connected my first custom domain.
+        </p>
+
+    </section>
+
+    <section class="faq-section">
+
+        <h2>Frequently Asked Questions</h2>
+
+        <details>
+
+            <summary>Why is login limited?</summary>
+
+            <p>
+                Spotify currently keeps new applications in Development Mode,
+                which means only approved Spotify accounts can log in.
+                Once Echo is approved by Spotify, anyone with a Spotify account
+                will be able to use it.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>Does Echo store my Spotify data?</summary>
+
+            <p>
+                No. Echo requests only the information needed to generate
+                tickets, playlists, and insights. Your Spotify password is
+                never accessible to Echo because authentication is handled
+                through Spotify OAuth.
+            </p>
+
+        </details>
+
+        <details>
+
+            <summary>Is Echo affiliated with Spotify?</summary>
+
+            <p>
+                No. Echo is an independent personal project built using the
+                Spotify Web API and is not affiliated with or endorsed by
+                Spotify.
+            </p>
+
+        </details>
+        <details>
+            <summary>Why can I only log in with Spotify?</summary>
+            <p>
+                Echo currently supports Spotify authentication using the Spotify Web API. 
+                Apple Music support is planned for a future update.</p>
+        </details>
+
+         <details>
+            <summary>Why isn't my account able to log in?</summary>
+            <p>
+                Spotify keeps new applications in Development Mode, so only approved Spotify accounts can access Echo for now. 
+                Once the application is approved by Spotify, anyone with a Spotify account will be able to use it.
+            </p>
+        </details>
+
+
+        <details>
+            <summary>Will my playlists or library be modified?</summary>
+            <p>
+                Only if you explicitly choose to create a playlist. 
+                Echo never changes your existing playlists or library without your permission.
+            </p>
+        </details>
+
+        <details>
+            <summary>Can I download my tickets?</summary>
+            <p>
+                Yes. Every generated ticket can be downloaded as a high-quality image and shared wherever you'd like.
+            </p>
+        </details>
+
+    </section>
+
+</main>
+<footer>
+
+    <p>
+
+        Built by Sachidanand Vyas
+
+    </p>
+
+</footer>
+
+</body>
+</html>

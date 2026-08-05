@@ -210,6 +210,33 @@ if (spotifyLogo) {
     }
 
 }
+const timelineLine = document.querySelector(".timeline-line");
+const timelineDot = document.querySelector(".timeline-dot");
+
+if (themeName === "midnight") {
+
+    if (timelineLine) {
+        timelineLine.style.background = "#fff";
+    }
+
+    if (timelineDot) {
+        timelineDot.style.background = "#fff";
+        timelineDot.style.border = "2px solid #fff"; // optional
+    }
+
+} else {
+
+    if (timelineLine) {
+        timelineLine.style.background = "#111";
+    }
+
+    if (timelineDot) {
+        timelineDot.style.background = "#111";
+        timelineDot.style.border = "2px solid #111"; // optional
+    }
+
+}
+
 
 }
 

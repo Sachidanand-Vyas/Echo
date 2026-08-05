@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Contact | Echo</title>
+
+    <link
+        rel="stylesheet"
+        href="{{ url_for('static', filename='css/about.css') }}"
+    >
+
+</head>
+
+<body>
+
+<header>
+
+    <h1 class="logo">
+
+        <a
+            href="{{ url_for('dashboard') }}"
+            class="logo-link"
+        >
+            Echo
+        </a>
+
+    </h1>
+
+    <nav>
+
+        <a href="{{ url_for('dashboard') }}">Home</a>
+        <a href="{{ url_for('about') }}">About</a>
+        
+
+    </nav>
+
+</header>
+
+<main class="about-container">
+
+    <section class="about-hero">
+
+        <h2>Contact</h2>
+
+        <p>
+
+            Have feedback, found a bug, or just want to connect?
+            I'd love to hear from you.
+
+        </p>
+
+    </section>
+
+    <section class="contact-section">
+
+        <div class="contact-card">
+
+            <h3>Email</h3>
+
+            <a href="mailto:sachidanandvyas175@gmail.com">
+                sachidanandvyas175@gmail.com
+            </a>
+
+        </div>
+
+        <div class="contact-card">
+
+            <h3>LinkedIn</h3>
+
+            <a
+                href="https://www.linkedin.com/in/sachidanand-vyas"
+                target="_blank"
+            >
+                sachidanand-vyas
+            </a>
+
+        </div>
+
+        <div class="contact-card">
+
+            <h3>GitHub</h3>
+
+            <a
+                href="https://github.com/Sachidanand-Vyas"
+                target="_blank"
+            >
+               Sachidanand-Vyas
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+<footer>
+
+    <p>
+
+        Built by Sachidanand Vyas
+
+    </p>
+
+</footer>
+
+</body>
+
+</html>

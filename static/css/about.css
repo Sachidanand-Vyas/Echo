@@ -1,0 +1,294 @@
+body{
+
+    margin:0;
+
+    font-family:Inter,sans-serif;
+
+    color:#222;
+
+    background:#f8f8f8;
+
+    line-height:1.7;
+
+}
+
+header{
+
+    display:flex;
+
+    justify-content:space-between;
+
+    align-items:center;
+
+    padding:18px 50px;
+
+    background:white;
+
+    border-bottom:1px solid #ddd;
+
+}
+
+header h1{
+
+    margin:0;
+
+}
+
+nav{
+
+    display:flex;
+
+    gap:20px;
+
+}
+
+nav a{
+
+    text-decoration:none;
+
+    color:#333;
+
+    font-weight:600;
+
+}
+
+main{
+
+    max-width:900px;
+
+    margin:60px auto;
+
+    padding:0 20px;
+
+}
+
+.hero{
+
+    text-align:center;
+
+    margin-bottom:60px;
+
+}
+
+.hero h2{
+
+    font-size:48px;
+
+    margin-bottom:15px;
+
+}
+
+.hero p{
+
+    font-size:18px;
+
+    color:#666;
+
+}
+
+section{
+
+    margin-bottom:50px;
+
+}
+
+section h3{
+
+    margin-bottom:15px;
+
+}
+
+ul{
+
+    padding-left:20px;
+
+}
+
+footer{
+
+    text-align:center;
+
+    padding:25px;
+
+    border-top:1px solid #ddd;
+
+    color:#666;
+
+    background:white;
+
+}
+.about-container{
+
+    max-width:900px;
+
+    margin:60px auto;
+
+    padding:0 25px;
+
+}
+
+.about-hero{
+
+    margin-bottom:40px;
+
+}
+
+.about-hero h2{
+
+    font-size:48px;
+
+    margin:0;
+
+}
+
+.about-story{
+
+    margin-bottom:70px;
+
+}
+
+.about-story h3{
+
+    font-size:32px;
+
+    line-height:1.5;
+
+    border-left:4px solid #111;
+
+    padding-left:18px;
+
+    margin:35px 0;
+
+}
+
+.about-story p{
+
+    font-size:18px;
+
+    line-height:1.9;
+
+    color:#555;
+
+    margin-bottom:22px;
+
+}
+
+.faq-section{
+
+    margin-bottom:60px;
+
+}
+
+.faq-section h2{
+
+    margin-bottom:30px;
+
+}
+
+.faq-section details{
+
+    background:#fff;
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+
+    padding:18px 22px;
+
+    margin-bottom:18px;
+
+    transition:.2s ease;
+
+}
+
+.faq-section summary{
+
+    list-style:none;
+
+    cursor:pointer;
+
+    font-size:18px;
+
+    font-weight:600;
+
+}
+
+.faq-section summary::-webkit-details-marker{
+
+    display:none;
+
+}
+
+.faq-section summary::after{
+
+    content:"+";
+
+    float:right;
+
+    font-size:24px;
+
+    font-weight:400;
+
+}
+
+.faq-section details[open] summary::after{
+
+    content:"−";
+
+}
+
+.faq-section p{
+
+    margin-top:18px;
+
+    color:#666;
+
+    line-height:1.8;
+
+}
+
+.contact-section{
+
+    display:flex;
+
+    flex-direction:column;
+
+    gap:20px;
+
+}
+
+.contact-card{
+
+    background:#fff;
+
+    border:1px solid #ddd;
+
+    border-radius:12px;
+
+    padding:24px;
+
+}
+
+.contact-card h3{
+
+    margin-top:0;
+
+    margin-bottom:10px;
+
+}
+
+.contact-card a{
+
+    text-decoration:none;
+
+    color:#333;
+
+    font-weight:500;
+
+}
+
+.contact-card a:hover{
+
+    text-decoration:underline;
+
+}
