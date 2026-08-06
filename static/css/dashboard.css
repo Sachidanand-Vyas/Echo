@@ -2449,3 +2449,96 @@ select,
     border-color:#63ff99;
 
 }
+
+.download-format{
+
+    display:flex;
+    flex-direction:column;
+    gap:14px;
+
+    margin-top:14px;
+
+}
+
+.format-option{
+
+    display:flex;
+    align-items:flex-start;
+
+    gap:14px;
+
+    padding:14px;
+
+    border:2px solid #ddd;
+
+    border-radius:14px;
+
+    cursor:pointer;
+
+    transition:.25s;
+
+}
+
+.format-option:hover{
+
+    border-color:#888;
+    background:#fafafa;
+
+}
+
+.format-option input{
+
+    margin-top:5px;
+
+    accent-color:black;
+
+}
+
+.format-content{
+
+    display:flex;
+    flex-direction:column;
+
+}
+
+.format-title{
+
+    display:flex;
+    align-items:center;
+    gap:8px;
+
+    font-size:16px;
+    font-weight:700;
+
+}
+
+.format-description{
+
+    margin-top:4px;
+
+    font-size:14px;
+
+    color:#666;
+
+}
+
+.badge{
+
+    background:#111;
+    color:white;
+
+    padding:3px 8px;
+
+    border-radius:999px;
+
+    font-size:11px;
+
+    font-weight:600;
+
+}
+
+.badge.instagram{
+
+    background:#E1306C;
+
+}
