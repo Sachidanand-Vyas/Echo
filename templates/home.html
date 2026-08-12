@@ -17,7 +17,14 @@
 <body>
 
     <div class="hero">
+        <header class="home-header">
+        <a href="{{ url_for('home') }}" class="home-logo">Echo</a>
 
+        <nav class="home-nav">
+            <a href="{{ url_for('about') }}">About</a>
+            <a href="{{ url_for('contact') }}">Contact</a>
+        </nav>
+    </header>
         <div class="hero-content">
 
             <h1 class="logo">Echo</h1>
